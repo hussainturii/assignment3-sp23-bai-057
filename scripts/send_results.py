@@ -3,6 +3,9 @@ import os, re, smtplib, ssl, subprocess, xml.etree.ElementTree as ET
 from email.message import EmailMessage
 from pathlib import Path
 
+if not os.environ.get('SMTP_USERNAME') or not os.environ.get('SMTP_PASSWORD'):
+    raise SystemExit('Jenkins gmail-smtp credential is empty. Save the Gmail username and app password before retrying.')
+
 recipient = subprocess.check_output(['git','log','-1','--format=%ae'],text=True).strip()
 if not re.fullmatch(r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+",recipient):
     raise SystemExit('Commit author does not have a valid email address')
