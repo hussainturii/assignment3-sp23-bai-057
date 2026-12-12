@@ -1,0 +1,39 @@
+name: assignment3
+services:
+  web:
+    image: assignment3-web:latest
+    build: .
+    ports:
+      - '8090:80'
+    environment:
+      DB_HOST: db
+      DB_NAME: studentsdb
+      DB_USER: webapp
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'php', '-r', 'exit(file_get_contents("http://localhost/health.php") === "ok" ? 0 : 1);']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: studentsdb
+      MARIADB_USER: webapp
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes:
+      - students:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+volumes:
+  students:

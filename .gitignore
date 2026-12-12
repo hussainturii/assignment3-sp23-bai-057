@@ -1,0 +1,5 @@
+.env
+reports/
+test-code/
+*.pem
+__pycache__/
