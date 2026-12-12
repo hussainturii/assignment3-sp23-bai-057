@@ -32,3 +32,7 @@ docker compose --env-file /path/to/private.env down
 ```
 
 On Jenkins, the private database environment file is `/var/lib/jenkins/assignment3.env`. Neither it nor any Jenkins password, API token, Gmail password or webhook token belongs in this repository. The existing two-node Lab 6 Kubernetes deployment is a separate workload.
+
+## Instructor evaluation
+
+Accept the repository collaborator invitation and push an application commit to main. Use your deliverable email in the commit author identity (`git config user.email your-address@example.com`) so the test report reaches you. The deployment starts automatically from its initially stopped state, all Chrome cases run, and the reports are emailed only to that commit address. A private GitHub noreply commit address cannot receive Gmail messages.
